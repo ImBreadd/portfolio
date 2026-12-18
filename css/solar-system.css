@@ -1,0 +1,44 @@
+/* ==========================================================================
+   Solar system
+   Styles for the inline SVG in the hero. The orbit animation itself is SMIL
+   in the markup; js/solar-system.js pauses it for reduced-motion visitors.
+   ========================================================================== */
+
+#sys {
+  justify-self: center;
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+}
+
+.orbit {
+  fill: none;
+  stroke: var(--line);
+  stroke-dasharray: 2 5;
+}
+
+.planet-label {
+  fill: var(--ink);
+  font: 500 12px var(--font-mono);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 3px;
+}
+
+#sys a {
+  cursor: pointer;
+}
+
+#sys a:hover circle {
+  filter: brightness(1.35);
+}
+
+#sys a:focus-visible {
+  outline: none;
+}
+
+#sys a:focus-visible circle {
+  stroke: #fff;
+  stroke-width: 2.5;
+}

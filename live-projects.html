@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Live Projects – Andela ‘Ange’ Keres</title>
+<meta name="description" content="Live websites built from start to finish by Andela ‘Ange’ Keres: ECA Global, RH Partnership, FSL Group, Synergy Packaging, Tritax and PS Analytical.">
+<meta name="theme-color" content="#060914">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/solar-system.css">
+<link rel="stylesheet" href="css/effects.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div id="moon" aria-hidden="true"></div>
+<div id="nova" aria-hidden="true"></div>
+<div id="loop" aria-hidden="true" title="A 22 minute loop. The stars burn out as it runs.">LOOP <b id="clock">22:00</b></div>
+<div class="wrap">
+<nav aria-label="Primary">
+  <span class="nav__name">Andela ‘Ange’ Keres</span>
+  <a href="index.html">Home</a><a href="#sites">Live sites</a><a href="#stack">Stack</a><a href="#contact">Contact</a>
+</nav>
+<header class="hero hero--xl">
+  <div>
+    <h1>Live projects</h1>
+    <p>Websites I built from start to finish. All of them are live. Select a planet or scroll down to see each one.</p>
+  </div>
+  <svg id="sys" viewBox="0 0 560 560" role="group" aria-label="A small solar system. Each planet links to one of the live sites."><defs><radialGradient id="sun"><stop offset="0" stop-color="#fff2c9"/><stop offset=".4" stop-color="#ffb04a"/><stop offset="1" stop-color="#ff6a1f" stop-opacity="0"/></radialGradient></defs><g transform="translate(280 280)"><circle class="orbit" r="70"/><circle class="orbit" r="104"/><circle class="orbit" r="138"/><circle class="orbit" r="172"/><circle class="orbit" r="206"/><circle class="orbit" r="240"/><circle r="56" fill="url(#sun)"/><circle r="16" fill="#ffd27a"/><g><animateTransform attributeName="transform" type="rotate" from="40" to="400" dur="22s" repeatCount="indefinite"/><g transform="translate(70 0)"><a href="#eca" aria-label="ECA"><g><animateTransform attributeName="transform" type="rotate" from="-40" to="-400" dur="22s" repeatCount="indefinite"/><circle r="9" fill="#5fd4d0"/><circle cx="-3" cy="-3" r="3" fill="#8ff0ea" opacity=".6"/><text class="planet-label" y="26">ECA</text></g></a></g></g><g><animateTransform attributeName="transform" type="rotate" from="200" to="560" dur="34s" repeatCount="indefinite"/><g transform="translate(104 0)"><a href="#rh" aria-label="RH"><g><animateTransform attributeName="transform" type="rotate" from="-200" to="-560" dur="34s" repeatCount="indefinite"/><circle r="11" fill="#c96a3b"/><path d="M-10 -3 Q0 -8 10 -3" stroke="#8a3f1f" stroke-width="2.5" fill="none"/><text class="planet-label" y="28">RH</text></g></a></g></g><g><animateTransform attributeName="transform" type="rotate" from="310" to="670" dur="48s" repeatCount="indefinite"/><g transform="translate(138 0)"><a href="#fsl" aria-label="FSL"><g><animateTransform attributeName="transform" type="rotate" from="-310" to="-670" dur="48s" repeatCount="indefinite"/><circle r="13" fill="#e9c98a"/><ellipse rx="22" ry="6" fill="none" stroke="#f6e3b4" stroke-width="2.5" transform="rotate(-22)"/><text class="planet-label" y="30">FSL</text></g></a></g></g><g><animateTransform attributeName="transform" type="rotate" from="120" to="480" dur="64s" repeatCount="indefinite"/><g transform="translate(172 0)"><a href="#synergy" aria-label="Synergy"><g><animateTransform attributeName="transform" type="rotate" from="-120" to="-480" dur="64s" repeatCount="indefinite"/><circle r="10" fill="#9fc2ff"/><text class="planet-label" y="27">Synergy</text></g></a></g></g><g><animateTransform attributeName="transform" type="rotate" from="260" to="620" dur="82s" repeatCount="indefinite"/><g transform="translate(206 0)"><a href="#tritax" aria-label="Tritax"><g><animateTransform attributeName="transform" type="rotate" from="-260" to="-620" dur="82s" repeatCount="indefinite"/><circle r="12" fill="#b9a6ff"/><text class="planet-label" y="29">Tritax</text></g></a></g></g><g><animateTransform attributeName="transform" type="rotate" from="10" to="370" dur="104s" repeatCount="indefinite"/><g transform="translate(240 0)"><a href="#psa" aria-label="PSA"><g><animateTransform attributeName="transform" type="rotate" from="-10" to="-370" dur="104s" repeatCount="indefinite"/><circle r="8" fill="#ff8a3d"/><text class="planet-label" y="25">PSA</text></g></a></g></g></g></svg>
+</header>
+<main>
+<section id="sites">
+  <h2>Live sites</h2>
+  <div class="card-grid">
+    <article class="card accent-teal" id="eca"><div class="card__tag">Live site</div><h3>ECA Global</h3><a class="btn" href="https://eca.global" rel="noopener">Visit eca.global</a></article>
+    <article class="card accent-ember" id="rh"><div class="card__tag">Live site</div><h3>RH Partnership</h3><a class="btn" href="https://rhpartnership.co.uk" rel="noopener">Visit rhpartnership.co.uk</a></article>
+    <article class="card accent-sand" id="fsl"><div class="card__tag">Live site</div><h3>FSL Group</h3><a class="btn" href="https://fsl-group.co.uk" rel="noopener">Visit fsl-group.co.uk</a></article>
+    <article class="card accent-ice" id="synergy"><div class="card__tag">Live site</div><h3>Synergy Packaging</h3><a class="btn" href="https://synergypackaging.co.uk" rel="noopener">Visit synergypackaging.co.uk</a></article>
+    <article class="card accent-violet" id="tritax"><div class="card__tag">Live site</div><h3>Tritax</h3><a class="btn" href="https://tritax.co.uk" rel="noopener">Visit tritax.co.uk</a></article>
+    <article class="card accent-rust" id="psa"><div class="card__tag">Live site</div><h3>PS Analytical</h3><a class="btn" href="https://psanalytical.com" rel="noopener">Visit psanalytical.com</a></article>
+  </div>
+</section>
+<section id="stack">
+  <h2>The stack I build with</h2>
+  <div class="skill-grid">
+    <div><h3>Core</h3><ul class="chips"><li>C#</li><li>ASP.NET WebForms</li><li>MS SQL Server</li><li>JavaScript</li><li>IIS management</li><li>API-led architecture</li></ul></div>
+    <div><h3>Also in my toolkit</h3><ul class="chips"><li>Classic ASP</li><li>SCSS</li><li>Python</li><li>React</li><li>Node.js</li><li>Django</li><li>Flask</li><li>PostgreSQL</li><li>Azure</li><li>AWS</li><li>Cloudflare</li><li>Docker</li><li>Git</li><li>CI/CD</li></ul></div>
+  </div>
+</section>
+</main>
+<footer id="contact">
+  <div class="campfire" aria-hidden="true"></div>
+  <h2>Contact</h2>
+  <p>I’m based in England and open to software engineering roles. Let’s talk.</p>
+  <div class="contact-links">
+    <a href="mailto:andelakeres@gmail.com">andelakeres@gmail.com</a>
+    <a href="https://www.linkedin.com/in/andela-keres-aa756229b" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/ImBreadd" rel="noopener">GitHub</a>
+  </div>
+</footer>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

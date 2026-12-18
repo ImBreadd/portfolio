@@ -1,0 +1,39 @@
+/* ==========================================================================
+   Design tokens
+   Every colour, font and layout constant lives here so the rest of the
+   stylesheets never hard-code a value.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Colour: surfaces and text */
+  --bg: #060914;
+  --bg-glow: #141c46;
+  --panel: rgba(16, 24, 54, 0.72);
+  --ink: #f3e9d2;
+  --muted: #9aa3c0;
+  --line: rgba(243, 233, 210, 0.16);
+
+  /* Colour: accents (used by .accent-* modifiers and the planets) */
+  --ember: #ff8a3d;
+  --teal: #5fd4d0;
+  --sand: #e9c98a;
+  --ice: #9fc2ff;
+  --rust: #c96a3b;
+  --violet: #b9a6ff;
+
+  /* Typography */
+  --font-head: "Fraunces", Georgia, serif;
+  --font-body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, Menlo, monospace;
+
+  /* Layout */
+  --content-width: 64rem;
+  --gutter: 1.25rem;
+  --radius-card: 12px;
+  --radius-pill: 2rem;
+
+  /* Motion */
+  --ease-hover: 0.15s;
+}
