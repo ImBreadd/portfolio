@@ -1,0 +1,137 @@
+/* ==========================================================================
+   HUD
+   The loop timer in the corner, the "Meditate" prompt that appears when you
+   hover over it, and the overlay shown while meditating.
+   Behaviour lives in js/meditation.js; the body gets .is-meditating.
+   ========================================================================== */
+
+/* Loop timer ------------------------------------------------------------ */
+
+#loop {
+  position: fixed;
+  left: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  padding: 0.45rem 0.9rem;
+  background: rgba(6, 9, 20, 0.85);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  color: var(--muted);
+  font: 500 0.8rem var(--font-mono);
+  letter-spacing: 0.1em;
+}
+
+#loop b {
+  color: var(--ember);
+  font-weight: 500;
+}
+
+/* Meditate prompt: hidden until the timer is hovered or focused ---------- */
+
+.loop__meditate {
+  max-width: 0;
+  margin-left: 0;
+  padding: 0;
+  overflow: hidden;
+  background: none;
+  border: 0;
+  border-left: 1px solid transparent;
+  color: var(--ember);
+  font: inherit;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    max-width 0.3s ease,
+    margin-left 0.3s ease,
+    padding-left 0.3s ease,
+    opacity 0.2s ease;
+}
+
+#loop:hover .loop__meditate,
+#loop:focus-within .loop__meditate {
+  max-width: 8rem;
+  margin-left: 0.7rem;
+  padding-left: 0.7rem;
+  border-left-color: var(--line);
+  opacity: 1;
+}
+
+.loop__meditate:hover {
+  color: var(--ink);
+}
+
+/* Touch screens have no hover, so show the prompt all the time. */
+@media (hover: none) {
+  .loop__meditate {
+    max-width: 8rem;
+    margin-left: 0.7rem;
+    padding-left: 0.7rem;
+    border-left-color: var(--line);
+    opacity: 1;
+  }
+}
+
+/* Meditation overlay ------------------------------------------------------ */
+
+#meditate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 0 var(--gutter) 5rem;
+  text-align: center;
+  background: radial-gradient(
+    120% 90% at 50% 100%,
+    transparent 35%,
+    rgba(2, 4, 12, 0.72) 100%
+  );
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.8s ease, visibility 0s linear 0.8s;
+}
+
+.is-meditating #meditate-overlay {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.8s ease;
+}
+
+#meditate-overlay p {
+  margin: 0;
+  color: var(--ink);
+  font: 500 0.85rem var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+#meditate-stop {
+  padding: 0.4rem 1.1rem;
+  background: rgba(6, 9, 20, 0.7);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  font: 500 0.85rem var(--font-body);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+#meditate-stop:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loop__meditate,
+  #meditate-overlay {
+    transition: none;
+  }
+}

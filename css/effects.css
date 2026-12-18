@@ -1,7 +1,7 @@
 /* ==========================================================================
    Effects
-   Decorative layers driven by js/: starfield, quantum moon, loop timer,
-   supernova flash and the campfire.
+   Decorative layers driven by js/: the starfield, the quantum moon and the
+   supernova that ends each loop.
    ========================================================================== */
 
 /* Starfield canvas (drawn by js/starfield.js) -------------------------- */
@@ -51,68 +51,40 @@
   border-radius: 50%;
 }
 
-/* Loop timer badge ------------------------------------------------------ */
-
-#loop {
-  position: fixed;
-  left: 1rem;
-  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
-  z-index: 4;
-  padding: 0.45rem 0.9rem;
-  background: rgba(6, 9, 20, 0.8);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
-  color: var(--muted);
-  font: 500 0.8rem var(--font-mono);
-  letter-spacing: 0.1em;
-}
-
-#loop b {
-  color: var(--ember);
-  font-weight: 500;
-}
-
-/* Supernova flash when the loop restarts (toggled by js/nova.js) ------ */
+/* Supernova (animated by js/nova.js) ------------------------------------
+   #nova covers the whole viewport while the effect plays. #nova-core is a
+   small glowing light-blue disc that js/nova.js scales up from the sun's position until
+   its solid light-blue centre has covered every corner of the screen. */
 
 #nova {
   position: fixed;
   inset: 0;
   z-index: 9;
-  background: #fff3d6;
-  opacity: 0;
+  overflow: hidden;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity 1.1s ease-out;
 }
 
-#nova.on {
-  opacity: 1;
-  transition: opacity 0.25s ease-in;
+#nova.active {
+  visibility: visible;
 }
 
-/* Campfire in the footer ------------------------------------------------ */
-
-.campfire {
-  width: 84px;
-  height: 84px;
-  margin: 0 auto 1.5rem;
+#nova-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100px;
+  height: 100px;
+  margin: -50px 0 0 -50px; /* centres the disc on left/top */
   border-radius: 50%;
+  transform: scale(0.05);
   background: radial-gradient(
-    circle,
-    #ffd27a 0,
-    var(--ember) 35%,
-    rgba(255, 106, 31, 0) 70%
+    circle closest-side,
+    #fff 0,
+    #d9f0ff 12%,
+    #a9dcff 30%,
+    #6fbaff 55%,
+    rgba(80, 160, 255, 0) 100%
   );
-  animation: flicker 2.4s ease-in-out infinite;
-}
-
-@keyframes flicker {
-  0%, 100% { transform: scale(1);    opacity: 0.95; }
-  30%      { transform: scale(1.12); opacity: 1; }
-  60%      { transform: scale(0.94); opacity: 0.85; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .campfire {
-    animation: none;
-  }
+  will-change: transform;
 }

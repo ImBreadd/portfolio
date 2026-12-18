@@ -1,7 +1,8 @@
 /* ==========================================================================
    Solar system
    Styles for the inline SVG in the hero. The orbit animation itself is SMIL
-   in the markup; js/solar-system.js pauses it for reduced-motion visitors.
+   in the markup; js/solar-system.js pauses it for reduced-motion visitors and
+   sets --sun-scale, which grows the sun as the loop runs.
    ========================================================================== */
 
 #sys {
@@ -9,6 +10,34 @@
   width: 100%;
   max-width: 34rem;
   height: auto;
+  overflow: visible; /* lets the swelling sun spill past the SVG's edge */
+}
+
+/* The sun scales around its own centre. It is drawn after the planets so it
+   swallows them as it grows, and ignores the pointer so planet links keep
+   working underneath it. */
+#sun {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(var(--sun-scale, 1));
+  transition: transform 1s linear; /* smooths the once-a-second updates */
+  pointer-events: none;
+}
+
+#sys.is-bursting #sun {
+  transition: transform 1.3s cubic-bezier(0.5, 0, 0.9, 0.5);
+}
+
+#sys.is-resetting #sun,
+.is-meditating #sun {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sun,
+  #sys.is-bursting #sun {
+    transition: none;
+  }
 }
 
 .orbit {

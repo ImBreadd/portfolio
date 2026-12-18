@@ -15,17 +15,25 @@
 <link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/solar-system.css">
 <link rel="stylesheet" href="css/effects.css">
+<link rel="stylesheet" href="css/hud.css">
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
 <div id="moon" aria-hidden="true"></div>
-<div id="nova" aria-hidden="true"></div>
-<div id="loop" aria-hidden="true" title="A 22 minute loop. The stars burn out as it runs.">LOOP <b id="clock">22:00</b></div>
+<div id="nova" aria-hidden="true"><div id="nova-core"></div></div>
+<div id="loop">
+  <span title="A 22 minute loop. The stars burn out as it runs." aria-hidden="true">LOOP <b id="clock">22:00</b></span>
+  <button type="button" id="meditate" class="loop__meditate" title="Sit by the fire and let time pass until the loop ends">Meditate</button>
+</div>
+<div id="meditate-overlay">
+  <p>Meditating until the end of the loop</p>
+  <button type="button" id="meditate-stop">Stop (Esc)</button>
+</div>
 
 <div class="wrap">
 <nav aria-label="Primary">
   <span class="nav__name">Andela Keres</span>
-  <a href="#projects">Projects</a><a href="live-projects.html">Live projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="live-projects.html">Live projects</a><a href="#contact">Contact</a>
 </nav>
 
 <header class="hero">
@@ -40,10 +48,10 @@
   </div>
 
   <svg id="sys" viewBox="0 0 540 540" role="group" aria-label="A small solar system. Each planet links to a section of this page.">
-    <defs><radialGradient id="sun"><stop offset="0" stop-color="#fff2c9"/><stop offset=".4" stop-color="#ffb04a"/><stop offset="1" stop-color="#ff6a1f" stop-opacity="0"/></radialGradient></defs>
+    <defs><radialGradient id="sun-glow"><stop offset="0" stop-color="#fff2c9"/><stop offset=".4" stop-color="#ffb04a"/><stop offset="1" stop-color="#ff6a1f" stop-opacity="0"/></radialGradient></defs>
     <g transform="translate(270 270)">
       <circle class="orbit" r="85"/><circle class="orbit" r="135"/><circle class="orbit" r="185"/><circle class="orbit" r="232"/>
-      <circle r="72" fill="url(#sun)"/><circle r="20" fill="#ffd27a"/>
+      
 
       <g><animateTransform attributeName="transform" type="rotate" from="40" to="400" dur="26s" repeatCount="indefinite"/>
         <g transform="translate(85 0)"><a href="#skills" aria-label="Skills"><g><animateTransform attributeName="transform" type="rotate" from="-40" to="-400" dur="26s" repeatCount="indefinite"/>
@@ -60,47 +68,12 @@
       <g><animateTransform attributeName="transform" type="rotate" from="120" to="480" dur="90s" repeatCount="indefinite"/>
         <g transform="translate(232 0)"><a href="#contact" aria-label="Contact"><g><animateTransform attributeName="transform" type="rotate" from="-120" to="-480" dur="90s" repeatCount="indefinite"/>
           <circle r="9" fill="#9fc2ff"/><text class="planet-label" y="24" x="-8">Contact</text></g></a></g></g>
+    <g id="sun"><circle r="72" fill="url(#sun-glow)"/><circle r="20" fill="#ffd27a"/></g>
     </g>
   </svg>
 </header>
 
 <main>
-<section id="projects">
-  <h2>Projects</h2>
-  <div class="card-grid">
-    <article class="card card--wide accent-ember">
-      <div class="card__tag">Final year project</div>
-      <h3>Twitch chat moderation bot</h3>
-      <p class="card__stack">Python · Twitch IRC API</p>
-      <ul><li>A bot that automates moderation in Twitch chat, monitoring messages in real time.</li><li>Spam filtering and timeout management, so there’s less manual moderation.</li></ul>
-    </article>
-    <article class="card accent-teal">
-      <div class="card__tag">Hardware</div>
-      <h3>Wireless 3D printer</h3>
-      <p class="card__stack">OctoPrint · Raspberry Pi</p>
-      <ul><li>Added Wi-Fi to an Ender 3 with a Raspberry Pi running OctoPrint.</li><li>Remote access, print management and live monitoring.</li></ul>
-    </article>
-    <article class="card accent-ice">
-      <div class="card__tag">Desktop tool</div>
-      <h3>Screen translator</h3>
-      <p class="card__stack">C++ · Tesseract OCR · SFML</p>
-      <ul><li>A real-time tool that reads on-screen text with Tesseract OCR.</li><li>Sends it to translation APIs for instant multilingual results.</li><li>Built for speed and ease of use.</li></ul>
-    </article>
-    <article class="card accent-sand">
-      <div class="card__tag">Bot</div>
-      <h3>Public Discord bot</h3>
-      <p class="card__stack">JavaScript · Node.js · Discord.js</p>
-      <ul><li>Custom commands, automated responses and live data from APIs.</li><li>Server moderation tools, deployed from GitHub to a live server.</li></ul>
-    </article>
-    <article class="card accent-rust">
-      <div class="card__tag">Web game</div>
-      <h3>Persona 5 Royal weakness game</h3>
-      <p class="card__stack">HTML · CSS · JavaScript</p>
-      <ul><li>A browser game where you guess enemy weaknesses.</li><li>Built on data from the open source Persona 5 Fusion Calculator.</li></ul>
-    </article>
-  </div>
-</section>
-
 <section id="experience">
   <h2>Experience</h2>
   <ol class="timeline">
@@ -118,13 +91,50 @@
       <h3>Junior Full-Stack Developer, Codema</h3>
       <div class="timeline__date">September 2022 – September 2024 · Part-time</div>
       <ul><li>Built and maintained internal web apps that made workflows faster and more accurate.</li><li>Designed APIs and database solutions for data integration.</li><li>Debugged with the team and took part in code reviews.</li></ul>
-    </li>
-    <li>
-      <h3>BSc (Hons) Computer Science, University of Lincoln</h3>
-      <div class="timeline__date">October 2021 – June 2024</div>
-      <ul><li>Key modules: Algorithms and Data Structures, Artificial Intelligence, Robotics.</li></ul>
+    </li></ul>
     </li>
   </ol>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="card-grid">
+    <article class="card card--wide accent-ember">
+      <div class="card__tag">Final year project</div>
+      <h3>Twitch chat moderation bot</h3>
+      <p class="card__stack">Python · Twitch IRC API</p>
+      <ul><li>A bot that automates moderation in Twitch chat, monitoring messages in real time.</li><li>Spam filtering and timeout management, so there’s less manual moderation.</li></ul>
+      <a class="card__link" href="https://github.com/ImBreadd/moderation_bot" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="card accent-teal">
+      <div class="card__tag">Hardware</div>
+      <h3>Wireless 3D printer</h3>
+      <p class="card__stack">OctoPrint · Raspberry Pi</p>
+      <ul><li>Added Wi-Fi to an Ender 3 with a Raspberry Pi running OctoPrint.</li><li>Remote access, print management and live monitoring.</li></ul>
+      <a class="card__link" href="https://github.com/ImBreadd/WirelessEnder3" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="card accent-ice">
+      <div class="card__tag">Desktop tool</div>
+      <h3>Screen translator</h3>
+      <p class="card__stack">C++ · Tesseract OCR · SFML</p>
+      <ul><li>A real-time tool that reads on-screen text with Tesseract OCR.</li><li>Sends it to translation APIs for instant multilingual results.</li><li>Built for speed and ease of use.</li></ul>
+      <a class="card__link" href="https://github.com/ImBreadd/Screen-translator" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="card accent-sand">
+      <div class="card__tag">Bot</div>
+      <h3>Public Discord bot</h3>
+      <p class="card__stack">JavaScript · Node.js · Discord.js</p>
+      <ul><li>Custom commands, automated responses and live data from APIs.</li><li>Server moderation tools, deployed from GitHub to a live server.</li></ul>
+      <a class="card__link" href="https://github.com/ImBreadd/Public-discord-bot" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="card accent-rust">
+      <div class="card__tag">Web game</div>
+      <h3>Persona 5 Royal weakness game</h3>
+      <p class="card__stack">HTML · CSS · JavaScript</p>
+      <ul><li>A browser game where you guess enemy weaknesses.</li><li>Built on data from the open source Persona 5 Fusion Calculator.</li></ul>
+      <a class="card__link" href="https://github.com/ImBreadd/P5R-Weakness-guessing" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+    </article>
+  </div>
 </section>
 
 <section id="skills">
@@ -138,19 +148,31 @@
     <div><h3>Spoken languages</h3><ul class="chips"><li>English</li><li>Croatian</li><li>Serbian</li><li>Montenegrin</li></ul></div>
   </div>
 </section>
+
+<section id="education">
+  <h2>Education</h2>
+  <ol class="timeline">
+    <li>
+      <h3>BSc (Hons) Computer Science, University of Lincoln</h3>
+      <div class="timeline__date">October 2021 – June 2024</div>
+      <ul><li>Key modules: Algorithms and Data Structures, Artificial Intelligence, Robotics.</li>
+  </ol>
+</section>
 </main>
 
+</div>
+
 <footer id="contact">
-  <div class="campfire" aria-hidden="true"></div>
-  <h2>Contact</h2>
-  <p>I’m based in England and open to software engineering roles. Get in touch to talk.</p>
-  <div class="contact-links">
-    <a href="mailto:andelakeres@gmail.com">andelakeres@gmail.com</a>
-    <a href="https://www.linkedin.com/in/andela-keres-aa756229b" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="https://github.com/ImBreadd" target="_blank" rel="noopener">GitHub</a>
+  <div class="wrap footer__text">
+    <h2>Contact</h2>
+    <p>I’m based in England and open to software engineering roles. Get in touch to talk.</p>
+    <div class="contact-links">
+      <a href="mailto:andelakeres@gmail.com">andelakeres@gmail.com</a>
+      <a href="https://www.linkedin.com/in/andela-keres-aa756229b" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/ImBreadd" target="_blank" rel="noopener">GitHub</a>
+    </div>
   </div>
 </footer>
-</div>
 
 <script type="module" src="js/main.js"></script>
 </body>

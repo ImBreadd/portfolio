@@ -82,8 +82,14 @@ section {
 /* Footer ---------------------------------------------------------------- */
 
 footer {
-  padding: 4rem 0 7rem;
+  position: relative;
+  z-index: 1; /* keeps the footer above the moon */
   text-align: center;
+}
+
+.footer__text {
+  padding-top: 4rem;
+  padding-bottom: 7rem;
 }
 
 footer h2 {
