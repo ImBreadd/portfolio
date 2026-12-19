@@ -193,3 +193,28 @@
 .card__link:focus-visible {
   border-bottom-color: currentColor;
 }
+
+
+/* Expandable detail inside a project card */
+.card__more {
+  margin-top: 1rem;
+}
+
+.card__more summary {
+  width: fit-content;
+  color: var(--c, var(--teal));
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.card__more h4 {
+  margin: 1rem 0 0.2rem;
+  color: var(--sand);
+  font: 500 0.78rem var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.card__more p {
+  margin-bottom: 0;
+}

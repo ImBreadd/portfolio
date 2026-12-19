@@ -15,7 +15,8 @@
 
 nav {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
+  min-height: 5.25rem; /* room for the menu button, which is fixed */
   gap: 1.25rem;
   padding: 1.25rem 0;
   font-weight: 500;
@@ -37,6 +38,143 @@ nav a:hover {
   font-weight: 700;
 }
 
+/* Hamburger menu: opens on hover, or on click and tap through js/menu.js,
+   which also hides it on scroll down and brings it back on scroll up */
+.menu {
+  position: fixed;
+  top: calc(1.25rem + env(safe-area-inset-top, 0px));
+  /* Lines up with the right edge of .wrap */
+  right: max(var(--gutter), calc(50% - var(--content-width) / 2 + var(--gutter)));
+  z-index: 10;
+  transition: transform 0.4s var(--ease-smooth), visibility 0s;
+}
+
+.menu.is-hidden {
+  visibility: hidden;
+  transform: translateY(calc(-100% - 2rem));
+  pointer-events: none;
+  transition: transform 0.4s ease, visibility 0s 0.4s;
+}
+
+.menu__button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  background: var(--bg-glow);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  color: var(--ink);
+  cursor: pointer;
+  transition: color 0.25s, border-color 0.25s;
+}
+
+/* Three bars: the element is the middle one, its shadows are the others */
+.menu__icon {
+  width: 1.25rem;
+  height: 2px;
+  background: currentColor;
+  box-shadow: 0 -6px currentColor, 0 6px currentColor;
+}
+
+.menu:hover .menu__button,
+.menu__button[aria-expanded="true"] {
+  border-color: var(--ember);
+  color: var(--ember);
+}
+
+.menu__list {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 10;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-10px) scale(0.97);
+  transform-origin: top right;
+  min-width: 13rem;
+  margin: 0;
+  padding: 0.5rem 0 0; /* bridges the gap so hover is not lost on the way down */
+  list-style: none;
+  white-space: nowrap;
+  /* Closing: a short grace period, then fade; hidden once the fade is over */
+  transition:
+    opacity 0.25s ease 0.1s,
+    transform 0.25s ease 0.1s,
+    visibility 0s 0.35s;
+}
+
+.menu__button[aria-expanded="true"] + .menu__list {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.3s var(--ease-smooth),
+    transform 0.4s var(--ease-smooth),
+    visibility 0s;
+}
+
+@media (hover: hover) {
+  .menu:hover .menu__list {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.3s var(--ease-smooth),
+      transform 0.4s var(--ease-smooth),
+      visibility 0s;
+  }
+}
+
+.menu.is-hidden .menu__list {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s, visibility 0s 0.2s;
+}
+
+.menu__list li {
+  margin: 0;
+  background: var(--bg-glow);
+  border: 1px solid var(--line);
+}
+
+.menu__list li + li {
+  border-top: 0;
+}
+
+.menu__list li:first-child {
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+}
+
+.menu__list li:last-child {
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+}
+
+.menu__list a {
+  display: block;
+  padding: 0.6rem 1.1rem;
+  transition: color 0.25s, padding-left 0.25s var(--ease-smooth);
+}
+
+.menu__list a:hover {
+  padding-left: 1.4rem;
+}
+
+.menu__list a[aria-current] {
+  color: var(--teal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .menu.is-hidden,
+  .menu .menu__button,
+  .menu .menu__list,
+  .menu .menu__list a {
+    transition: none;
+  }
+}
+
 /* Hero ------------------------------------------------------------------ */
 
 .hero {
@@ -53,7 +191,7 @@ nav a:hover {
   letter-spacing: -0.02em;
 }
 
-/* Large single-word heading used on the live projects page */
+/* Extra-large heading used on the work projects page */
 .hero--xl h1 {
   font-size: clamp(3.4rem, 14vw, 8rem);
   margin-bottom: 1.5rem;
@@ -79,11 +217,19 @@ section {
   padding: 3.25rem 0 1rem;
 }
 
+.section__intro {
+  margin-bottom: 1.5rem;
+}
+
+.section__intro a {
+  color: var(--teal);
+}
+
 /* Footer ---------------------------------------------------------------- */
 
 footer {
   position: relative;
-  z-index: 1; /* keeps the footer above the moon */
+  z-index: 0; /* above the moon (by source order), below the fixed menu in .wrap */
   text-align: center;
 }
 
@@ -106,6 +252,10 @@ footer p {
   justify-content: center;
   gap: 1.5rem;
   font-weight: 500;
+}
+
+.contact-cv {
+  margin-top: 2rem;
 }
 
 .contact-links a {

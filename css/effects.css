@@ -88,3 +88,25 @@
   );
   will-change: transform;
 }
+
+/* Scroll reveal: classes are added and removed by js/reveal.js ------------- */
+
+.reveal {
+  opacity: 0;
+  translate: 0 28px;
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.7s var(--ease-smooth),
+    translate 0.7s var(--ease-smooth);
+}
+
+@media print {
+  .reveal {
+    opacity: 1;
+    translate: none;
+  }
+}

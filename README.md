@@ -23,12 +23,12 @@ The site is a small, dependency-free static project: HTML, CSS and vanilla JavaS
 
 | Page | File | Purpose |
 | --- | --- | --- |
-| Home | `index.html` | Introduction, projects, experience, skills and contact details |
-| Live projects | `live-projects.html` | The live websites I built from start to finish, each with a link |
+| Home | `index.html` | Introduction, experience, personal projects, skills and contact details |
+| Work projects | `live-projects.html` | The live commercial websites I built for clients from start to finish, each with a link |
 
 ### Projects and repositories
 
-Each project card on the home page links to its source code on GitHub.
+Each personal project card on the home page links to its source code on GitHub.
 
 | Project | Repository |
 | --- | --- |
@@ -46,7 +46,7 @@ Both pages share the same stylesheets and scripts, so the design stays consisten
 
 The visual theme is space, inspired by the mood of [Outer Wilds](https://www.mobiusdigitalgames.com/outer-wilds.html): hand-built worlds, a small solar system and a time loop. It takes the atmosphere only; no game assets, names or artwork are used.
 
-- **Navigation as orbits.** The hero contains an animated solar system. Each planet is a real link to a section (home page) or to one of the live sites (live projects page), so the metaphor does useful work and is not just decoration. Regular text navigation is also provided.
+- **Navigation as orbits.** The hero contains an animated solar system. Each planet is a real link to a section (home page) or to one of the live sites (work projects page), so the metaphor does useful work and is not just decoration. Regular text navigation is also provided in a hamburger menu that opens on hover, click or tap. Its button slides away on scroll down and returns on scroll up.
 - **The loop timer.** A small 22-minute countdown sits in the corner. When it reaches zero the loop ends in a supernova and a new one begins.
 - **A sun that keeps growing.** The sun in the hero is a glowing orange orb drawn in SVG. It expands slowly over the whole loop, gently at first and faster towards the end, swallowing the inner planets as time runs out. Setting `SUN_GROWTH` to `0` in `js/config.js` keeps it at a fixed size.
 - **Stars that burn out.** Each star in the background is given a random moment in the loop at which it fades away, so the sky slowly empties as the loop runs, then refills on restart.
@@ -113,9 +113,12 @@ There are no runtime dependencies, no package manager and no build step. What is
 ```
 .
 ├── index.html              Home page
-├── live-projects.html      Live websites
+├── live-projects.html      Work projects (live commercial websites)
 ├── assets/
+│   ├── Andela-Keres-CV.pdf  Public CV, linked from the footer
 │   └── favicon.svg
+├── cv/
+│   └── cv.html             Source of the CV; print to PDF to update it
 ├── css/                    Loaded in this order by both pages
 │   ├── tokens.css          Colours, fonts and layout constants
 │   ├── base.css            Reset, document defaults, element typography
@@ -133,7 +136,9 @@ There are no runtime dependencies, no package manager and no build step. What is
     ├── meditation.js       Time-lapse to the end of the loop, with early stop
     ├── nova.js             The supernova sequence at the end of each loop
     ├── quantum-moon.js     Moon that teleports whenever it leaves the viewport
-    └── solar-system.js     Sizes the sun for the loop and pauses the orbits if motion is reduced
+    ├── solar-system.js     Sizes the sun for the loop and pauses the orbits if motion is reduced
+    ├── menu.js             Click, tap and keyboard support for the hamburger menu, shown on scroll up
+    └── reveal.js           Fades content in as it is scrolled into view
 ```
 
 ### CSS
@@ -247,4 +252,4 @@ Then open http://localhost:8000.
 
 Available accents are `accent-ember`, `accent-teal`, `accent-sand`, `accent-ice`, `accent-rust` and `accent-violet`. Add `card--wide` to make a card span the full width.
 
-**Add a live site.** Copy a card in the `card-grid` on `live-projects.html`. To add a matching planet, add another `<g>` group to the SVG in the hero with its own orbit radius and period, and link it to the card's `id`.
+**Add a client site.** Copy a card in the `card-grid` on `live-projects.html`. To add a matching planet, add another `<g>` group to the SVG in the hero with its own orbit radius and period, and link it to the card's `id`.

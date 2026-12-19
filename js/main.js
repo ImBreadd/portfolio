@@ -17,10 +17,19 @@ import { createMeditation } from "./meditation.js";
 import { supernova } from "./nova.js";
 import { initQuantumMoon } from "./quantum-moon.js";
 import { initSolarSystem } from "./solar-system.js";
+import { initMenu } from "./menu.js";
+import { initReveal } from "./reveal.js";
+
+/** Elements that fade up into place as they are scrolled into view. */
+const REVEAL_SELECTOR =
+  "section > h2, .section__intro, .timeline > li, .card, .skill-grid > div, .footer__text > *";
 
 const byId = (id) => document.getElementById(id);
 
 function init() {
+  document.querySelectorAll(".menu").forEach(initMenu);
+  if (!prefersReducedMotion) initReveal(document.querySelectorAll(REVEAL_SELECTOR));
+
   const canvas = byId("stars");
   const clock = byId("clock");
   const nova = byId("nova");

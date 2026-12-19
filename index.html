@@ -33,7 +33,17 @@
 <div class="wrap">
 <nav aria-label="Primary">
   <span class="nav__name">Andela Keres</span>
-  <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="live-projects.html">Live projects</a><a href="#contact">Contact</a>
+  <div class="menu">
+    <button type="button" class="menu__button" aria-label="Menu" aria-expanded="false" aria-controls="menu-list"><span class="menu__icon" aria-hidden="true"></span></button>
+    <ul class="menu__list" id="menu-list">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="live-projects.html">Work projects</a></li>
+      <li><a href="#projects">Personal projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
 </nav>
 
 <header class="hero">
@@ -43,7 +53,7 @@
     <p>3+ years of commercial experience building bespoke websites and web applications across a range of industries. At Verto I design, build and support custom client sites in ASP.NET WebForms and C#, and I work directly with clients to turn their goals into working software.</p>
     <div class="cta">
       <a class="btn btn--primary" href="mailto:andelakeres@gmail.com">Email me</a>
-      <a class="btn" href="#projects">View projects</a>
+      <a class="btn" href="live-projects.html">View work projects</a>
     </div>
   </div>
 
@@ -58,8 +68,8 @@
           <circle r="12" fill="#5fd4d0"/><circle cx="-4" cy="-3" r="4" fill="#8ff0ea" opacity=".6"/><text class="planet-label" y="29">Skills</text></g></a></g></g>
 
       <g><animateTransform attributeName="transform" type="rotate" from="200" to="560" dur="42s" repeatCount="indefinite"/>
-        <g transform="translate(135 0)"><a href="#projects" aria-label="Projects"><g><animateTransform attributeName="transform" type="rotate" from="-200" to="-560" dur="42s" repeatCount="indefinite"/>
-          <circle r="17" fill="#c96a3b"/><path d="M-14 -4 Q0 -10 14 -4" stroke="#8a3f1f" stroke-width="3" fill="none"/><circle cx="26" cy="-10" r="4" fill="#d9d2c0"/><text class="planet-label" y="34">Projects</text></g></a></g></g>
+        <g transform="translate(135 0)"><a href="#projects" aria-label="Personal projects"><g><animateTransform attributeName="transform" type="rotate" from="-200" to="-560" dur="42s" repeatCount="indefinite"/>
+          <circle r="17" fill="#c96a3b"/><path d="M-14 -4 Q0 -10 14 -4" stroke="#8a3f1f" stroke-width="3" fill="none"/><circle cx="26" cy="-10" r="4" fill="#d9d2c0"/><text class="planet-label" y="34">Personal projects</text></g></a></g></g>
 
       <g><animateTransform attributeName="transform" type="rotate" from="310" to="670" dur="62s" repeatCount="indefinite"/>
         <g transform="translate(185 0)"><a href="#experience" aria-label="Experience"><g><animateTransform attributeName="transform" type="rotate" from="-310" to="-670" dur="62s" repeatCount="indefinite"/>
@@ -80,7 +90,7 @@
     <li>
       <h3>.NET Developer, Verto</h3>
       <div class="timeline__date">May 2025 – Present</div>
-      <ul><li>Design, build and support custom client websites in ASP.NET WebForms and C#.</li><li>Own the full lifecycle: planning, coding, testing and deployment.</li><li>Work directly with clients to gather requirements, show progress and fold in feedback.</li><li>Work with MS SQL Server, JavaScript, IIS and API-led integrations.</li><li>See the <a href="live-projects.html">live projects I’ve built</a>.</li></ul>
+      <ul><li>Design, build and support custom client websites in ASP.NET WebForms and C#.</li><li>Own the full lifecycle: planning, coding, testing and deployment.</li><li>Work directly with clients to gather requirements, show progress and fold in feedback.</li><li>Work with MS SQL Server, JavaScript, IIS and API-led integrations.</li><li>See the <a href="live-projects.html">client sites I’ve built</a>.</li></ul>
     </li>
     <li>
       <h3>Project Assistant, Thomson Broadbent</h3>
@@ -97,7 +107,8 @@
 </section>
 
 <section id="projects">
-  <h2>Projects</h2>
+  <h2>Personal projects</h2>
+  <p class="section__intro">Things I’ve built in my own time and at university. For the commercial sites I’ve built at work, see my <a href="live-projects.html">work projects</a>.</p>
   <div class="card-grid">
     <article class="card card--wide accent-ember">
       <div class="card__tag">Final year project</div>
@@ -171,6 +182,9 @@
       <a href="mailto:andelakeres@gmail.com">andelakeres@gmail.com</a>
       <a href="https://www.linkedin.com/in/andela-keres-aa756229b" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://github.com/ImBreadd" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="contact-cv">
+      <a class="btn" href="assets/Andela-Keres-CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
     </div>
   </div>
 </footer>
