@@ -56,13 +56,15 @@
   <h2>Sites</h2>
   <div class="card-grid">
     <article class="card card--wide accent-teal" id="eca">
-      <div class="card__tag">Client site · Featured</div>
+      <div class="card__tag">Client site</div>
       <h3>ECA Global</h3>
-      <p class="card__stack">C# · Entity Framework · SQL Server · Algolia · InstantSearch.js</p>
-      <p>I built the site-wide search. The site’s content lives in a SQL Server CMS, where full-text search was slow and often missed the best match. I moved search to Algolia, a hosted search service, so visitors get relevant results as they type.</p>
+      <p class="card__stack">C# · Entity Framework · SQL Server · Algolia · InstantSearch.js · Custom libraries</p>
+      <p>I built the site-wide search and made the resources section much faster. The site’s content lives in a SQL Server CMS, where full-text search was slow and often missed the best match. I moved search to Algolia, a hosted search service, so visitors get relevant results as they type.</p>
       <ul><li>An instant search overlay in the header and a full results page, with matches highlighted.</li><li>Filtered content listings that editors can place on CMS pages.</li><li>An admin screen for syncing content and checking the health of the index.</li></ul>
+      <p>I also optimised the resources section, which serves more than 600 articles. It now responds in 30 ms, down from 400 ms: over 13 times faster.</p>
       <details class="card__more">
         <summary>How it works</summary>
+        <div class="card__more-body">
         <h4>Indexing</h4>
         <p>A C# service loads each published page with Entity Framework, strips it down to clean text and sends it to Algolia in batches. Records are keyed on the page ID, so re-syncing a page updates it and never creates a duplicate.</p>
         <h4>Relevance</h4>
@@ -71,13 +73,23 @@
         <p>The header and results page query Algolia straight from the browser with a read-only key, which keeps them fast. CMS listings search from the server: Algolia decides the order and the database supplies the content, so titles and links are never out of date.</p>
         <h4>Reliability</h4>
         <p>Rate limiting and debounced typing keep usage under control. If search is ever unavailable, visitors see a clear message and the rest of the page still loads.</p>
+        </div>
       </details>
       <a class="card__link" href="https://eca.global" target="_blank" rel="noopener">Visit eca.global <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="card card--wide accent-violet" id="tritax">
+      <div class="card__tag">Client site</div>
+      <h3>Tritax</h3>
+      <p class="card__stack">CSS animation · CSS Grid · Responsive design</p>
+      <p>Tritax wanted a website with a style of its own: something visitors explore, rather than one more static page to scroll through. It also had to stay clean, so the design never gets in the way of what they have to say.</p>
+      <p>This was a high-profile project with high expectations. I finished it two weeks ahead of schedule, with all of the client’s content already in place.</p>
+      <ul><li>I chose every animation and built them all in pure CSS, working from an agreed visual design.</li><li>Graphics stack, overlap and animate as you move through the site, so the content unfolds in stages.</li><li>Uncluttered layouts balance the bold visuals and keep the content easy to take in.</li></ul>
+      <p>The hardest part was the layering. Graphics that overlap neatly on a wide screen can easily drift apart on a phone, so the real challenge was keeping every layer in place between desktop and mobile. On mobile I overlaid the layers with CSS Grid, using carefully tuned column ratios so that all of the content stays visible and the stack still looks polished.</p>
+      <a class="card__link" href="https://tritax.co.uk" target="_blank" rel="noopener">Visit tritax.co.uk <span aria-hidden="true">↗</span></a>
     </article>
     <article class="card accent-ember" id="rh"><div class="card__tag">Client site</div><h3>RH Partnership</h3><a class="card__link" href="https://rhpartnership.co.uk" target="_blank" rel="noopener">Visit rhpartnership.co.uk <span aria-hidden="true">↗</span></a></article>
     <article class="card accent-sand" id="fsl"><div class="card__tag">Client site</div><h3>FSL Group</h3><a class="card__link" href="https://fsl-group.co.uk" target="_blank" rel="noopener">Visit fsl-group.co.uk <span aria-hidden="true">↗</span></a></article>
     <article class="card accent-ice" id="synergy"><div class="card__tag">Client site</div><h3>Synergy Packaging</h3><a class="card__link" href="https://synergypackaging.co.uk" target="_blank" rel="noopener">Visit synergypackaging.co.uk <span aria-hidden="true">↗</span></a></article>
-    <article class="card accent-violet" id="tritax"><div class="card__tag">Client site</div><h3>Tritax</h3><a class="card__link" href="https://tritax.co.uk" target="_blank" rel="noopener">Visit tritax.co.uk <span aria-hidden="true">↗</span></a></article>
     <article class="card accent-rust" id="psa"><div class="card__tag">Client site</div><h3>PS Analytical</h3><a class="card__link" href="https://psanalytical.com" target="_blank" rel="noopener">Visit psanalytical.com <span aria-hidden="true">↗</span></a></article>
   </div>
 </section>

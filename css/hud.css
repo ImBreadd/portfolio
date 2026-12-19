@@ -45,15 +45,17 @@
   cursor: pointer;
   opacity: 0;
   transition:
-    max-width 0.3s ease,
-    margin-left 0.3s ease,
-    padding-left 0.3s ease,
-    opacity 0.2s ease;
+    max-width 0.45s var(--ease-smooth),
+    margin-left 0.45s var(--ease-smooth),
+    padding-left 0.45s var(--ease-smooth),
+    border-color 0.3s,
+    color 0.25s,
+    opacity 0.3s ease;
 }
 
 #loop:hover .loop__meditate,
 #loop:focus-within .loop__meditate {
-  max-width: 8rem;
+  max-width: 6.5rem;
   margin-left: 0.7rem;
   padding-left: 0.7rem;
   border-left-color: var(--line);
@@ -67,7 +69,7 @@
 /* Touch screens have no hover, so show the prompt all the time. */
 @media (hover: none) {
   .loop__meditate {
-    max-width: 8rem;
+    max-width: 6.5rem;
     margin-left: 0.7rem;
     padding-left: 0.7rem;
     border-left-color: var(--line);
@@ -122,6 +124,7 @@
   font: 500 0.85rem var(--font-body);
   cursor: pointer;
   pointer-events: auto;
+  transition: background-color 0.25s, color 0.25s;
 }
 
 #meditate-stop:hover {

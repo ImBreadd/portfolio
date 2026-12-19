@@ -18,6 +18,7 @@ import { supernova } from "./nova.js";
 import { initQuantumMoon } from "./quantum-moon.js";
 import { initSolarSystem } from "./solar-system.js";
 import { initMenu } from "./menu.js";
+import { initDisclosure } from "./disclosure.js";
 import { initReveal } from "./reveal.js";
 
 /** Elements that fade up into place as they are scrolled into view. */
@@ -28,7 +29,10 @@ const byId = (id) => document.getElementById(id);
 
 function init() {
   document.querySelectorAll(".menu").forEach(initMenu);
-  if (!prefersReducedMotion) initReveal(document.querySelectorAll(REVEAL_SELECTOR));
+  if (!prefersReducedMotion) {
+    initReveal(document.querySelectorAll(REVEAL_SELECTOR));
+    document.querySelectorAll(".card__more").forEach(initDisclosure);
+  }
 
   const canvas = byId("stars");
   const clock = byId("clock");

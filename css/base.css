@@ -10,6 +10,7 @@
 }
 
 html {
+  background: var(--bg);
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
   scroll-padding-top: env(safe-area-inset-top, 0px);
@@ -19,12 +20,20 @@ html {
 body {
   position: relative; /* anchors the absolutely positioned moon */
   margin: 0;
-  background:
-    radial-gradient(120% 80% at 80% 0%, var(--bg-glow) 0%, var(--bg) 55%) fixed,
-    var(--bg);
   color: var(--ink);
   font: 1.0625rem/1.65 var(--font-body);
   overflow-x: hidden;
+}
+
+/* The glow is its own fixed layer: a fixed background on the body would be
+   repainted on every frame of a scroll. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2; /* behind the stars */
+  background: radial-gradient(120% 80% at 80% 0%, var(--bg-glow) 0%, var(--bg) 55%);
+  will-change: transform;
 }
 
 a {

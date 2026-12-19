@@ -138,6 +138,7 @@ There are no runtime dependencies, no package manager and no build step. What is
     ├── quantum-moon.js     Moon that teleports whenever it leaves the viewport
     ├── solar-system.js     Sizes the sun for the loop and pauses the orbits if motion is reduced
     ├── menu.js             Click, tap and keyboard support for the hamburger menu, shown on scroll up
+    ├── disclosure.js       Opens and closes "How it works" smoothly
     └── reveal.js           Fades content in as it is scrolled into view
 ```
 

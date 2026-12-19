@@ -35,6 +35,6 @@
   --radius-pill: 2rem;
 
   /* Motion */
-  --ease-hover: 0.15s;
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-hover: 0.3s var(--ease-smooth);
 }

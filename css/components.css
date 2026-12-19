@@ -88,6 +88,10 @@
   font-size: 0.95rem;
 }
 
+.card ul + p {
+  margin-top: 1rem;
+}
+
 .card .btn {
   margin-top: 0.25rem;
 }
@@ -186,6 +190,7 @@
   color: var(--c, var(--teal));
   text-decoration: none;
   border-bottom: 1px solid transparent;
+  transition: border-color 0.25s;
   margin-right: 1.5rem;
 }
 
@@ -204,7 +209,37 @@
   width: fit-content;
   color: var(--c, var(--teal));
   font-weight: 500;
+  list-style: none; /* the arrow below replaces the default one, which cannot turn */
   cursor: pointer;
+}
+
+.card__more summary::-webkit-details-marker {
+  display: none;
+}
+
+.card__more summary::before {
+  content: "";
+  display: inline-block;
+  margin-right: 0.6rem;
+  border: 0.3rem solid transparent;
+  border-right: 0;
+  border-left: 0.45rem solid currentColor;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card__more[open]:not(.is-closing) summary::before {
+  transform: rotate(90deg);
+}
+
+/* Contains its children's margins, so js/disclosure.js measures the full height */
+.card__more-body {
+  display: flow-root;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card__more summary::before {
+    transition: none;
+  }
 }
 
 .card__more h4 {

@@ -11,8 +11,8 @@ const MAX_ATTEMPTS = 30;
  */
 export function initQuantumMoon(moon) {
   const pageWidth = () => document.documentElement.clientWidth;
-  const pageHeight = () =>
-    Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+  // The body's own height: scrollHeight would count the moon if it stuck out.
+  const pageHeight = () => Math.max(document.body.offsetHeight, window.innerHeight);
 
   /** Move the moon to a given top offset and a random horizontal position. */
   function placeAt(top) {
@@ -52,4 +52,11 @@ export function initQuantumMoon(moon) {
     { threshold: 0 }
   );
   observer.observe(moon);
+
+  // If the page gets shorter, don't leave the moon hanging past the end of it.
+  new ResizeObserver(() => {
+    const bottom = moon.offsetTop + moon.offsetHeight;
+    const offScreen = moon.offsetTop > window.scrollY + window.innerHeight;
+    if (bottom > pageHeight() && offScreen) teleport();
+  }).observe(document.body);
 }

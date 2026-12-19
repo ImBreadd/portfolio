@@ -59,6 +59,10 @@
   cursor: pointer;
 }
 
+#sys a circle {
+  transition: filter 0.3s;
+}
+
 #sys a:hover circle {
   filter: brightness(1.35);
 }
