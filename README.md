@@ -25,6 +25,7 @@ The site is a small, dependency-free static project: HTML, CSS and vanilla JavaS
 | --- | --- | --- |
 | Home | `index.html` | Introduction, experience, personal projects, skills and contact details |
 | Work projects | `live-projects.html` | The live commercial websites I built for clients from start to finish, each with a link |
+| Moderation bot | `moderation-bot.html` | What the Twitch moderation bot does and how it works, with the live demo embedded |
 
 ### Projects and repositories
 
@@ -32,13 +33,13 @@ Each personal project card on the home page links to its source code on GitHub.
 
 | Project | Repository |
 | --- | --- |
-| Twitch chat moderation bot | [moderation_bot](https://github.com/ImBreadd/moderation_bot) |
+| Twitch chat moderation bot | [Twitch-Moderation-AI](https://github.com/ImBreadd/Twitch-Moderation-AI) |
 | Wireless 3D printer | [WirelessEnder3](https://github.com/ImBreadd/WirelessEnder3) |
 | Screen translator | [Screen-translator](https://github.com/ImBreadd/Screen-translator) |
 | Public Discord bot | [Public-discord-bot](https://github.com/ImBreadd/Public-discord-bot) |
 | Persona 5 Royal weakness game | [P5R-Weakness-guessing](https://github.com/ImBreadd/P5R-Weakness-guessing) |
 
-Both pages share the same stylesheets and scripts, so the design stays consistent and a change in one place applies everywhere.
+All pages share the same stylesheets and scripts, so the design stays consistent and a change in one place applies everywhere.
 
 ## Design
 
@@ -114,16 +115,17 @@ There are no runtime dependencies, no package manager and no build step. What is
 .
 ├── index.html              Home page
 ├── live-projects.html      Work projects (live commercial websites)
+├── moderation-bot.html     Twitch moderation bot, with embedded demo
 ├── assets/
 │   ├── Andela-Keres-CV.pdf  Public CV, linked from the footer
 │   └── favicon.svg
 ├── cv/
 │   └── cv.html             Source of the CV; print to PDF to update it
-├── css/                    Loaded in this order by both pages
+├── css/                    Loaded in this order by every page
 │   ├── tokens.css          Colours, fonts and layout constants
 │   ├── base.css            Reset, document defaults, element typography
 │   ├── layout.css          Wrapper, nav, hero, sections, footer
-│   ├── components.css      Buttons, cards, timeline, skill chips
+│   ├── components.css      Buttons, cards, timeline, skill chips, embedded demo
 │   ├── solar-system.css    Hero SVG styling and the expanding sun
 │   ├── effects.css         Starfield, quantum moon, supernova
 │   └── hud.css             Loop timer, Meditate prompt, meditation overlay
@@ -208,7 +210,7 @@ Notable implementation details:
 **Performance**
 
 - No frameworks or libraries, and no images. The scripts are a few kilobytes.
-- The only external request is Google Fonts, loaded with `preconnect` and `display=swap`.
+- The only external request is Google Fonts, loaded with `preconnect` and `display=swap`. The moderation bot page also embeds its demo, which loads lazily.
 - The starfield is drawn on a single canvas and redrawn about once a second, not every frame. It only redraws every frame during the few seconds of meditation.
 - Animations that can run in CSS or SVG do, instead of in JavaScript.
 

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Twitch Moderation Bot – Andela Keres</title>
+<meta name="description" content="A Python bot by Andela Keres that uses machine learning to moderate Twitch chat. Try the live demo and see how it decides.">
+<meta name="theme-color" content="#060914">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/solar-system.css">
+<link rel="stylesheet" href="css/effects.css">
+<link rel="stylesheet" href="css/hud.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div id="moon" aria-hidden="true"></div>
+<div id="nova" aria-hidden="true"><div id="nova-core"></div></div>
+<div id="loop">
+  <span title="A 22 minute loop. The stars burn out as it runs." aria-hidden="true">LOOP <b id="clock">22:00</b></span>
+  <button type="button" id="meditate" class="loop__meditate" title="Sit by the fire and let time pass until the loop ends">Meditate</button>
+</div>
+<div id="meditate-overlay">
+  <p>Meditating until the end of the loop</p>
+  <button type="button" id="meditate-stop">Stop (Esc)</button>
+</div>
+
+<div class="wrap">
+<nav aria-label="Primary">
+  <span class="nav__name">Andela Keres</span>
+  <div class="menu">
+    <button type="button" class="menu__button" aria-label="Menu" aria-expanded="false" aria-controls="menu-list"><span class="menu__icon" aria-hidden="true"></span></button>
+    <ul class="menu__list" id="menu-list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="live-projects.html">Work projects</a></li>
+      <li><a href="index.html#projects">Personal projects</a></li>
+      <li><a href="#demo">Demo</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how-it-works">How it works</a></li>
+      <li><a href="#limits">Limits</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div>
+    <p class="eyebrow">Final year project · University of Lincoln</p>
+    <h1>Twitch moderation bot</h1>
+    <p>A Python bot that reads Twitch chat as it happens and uses machine learning to decide which messages should be removed. I built it to reduce the harassment that women who stream have to deal with, and to take some of the load off their moderators.</p>
+    <div class="cta">
+      <a class="btn btn--primary" href="#demo">Try the demo</a>
+      <a class="btn" href="https://github.com/ImBreadd/Twitch-Moderation-AI" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+  <svg id="sys" viewBox="0 0 540 540" role="group" aria-label="A small solar system. Each planet links to a section of this page.">
+    <defs><radialGradient id="sun-glow"><stop offset="0" stop-color="#fff2c9"/><stop offset=".4" stop-color="#ffb04a"/><stop offset="1" stop-color="#ff6a1f" stop-opacity="0"/></radialGradient></defs>
+    <g transform="translate(270 270)">
+      <circle class="orbit" r="85"/><circle class="orbit" r="135"/><circle class="orbit" r="185"/><circle class="orbit" r="232"/>
+      
+
+      <g><animateTransform attributeName="transform" type="rotate" from="40" to="400" dur="26s" repeatCount="indefinite"/>
+        <g transform="translate(85 0)"><a href="#demo" aria-label="Demo"><g><animateTransform attributeName="transform" type="rotate" from="-40" to="-400" dur="26s" repeatCount="indefinite"/>
+          <circle r="12" fill="#5fd4d0"/><circle cx="-4" cy="-3" r="4" fill="#8ff0ea" opacity=".6"/><text class="planet-label" y="29">Demo</text></g></a></g></g>
+
+      <g><animateTransform attributeName="transform" type="rotate" from="200" to="560" dur="42s" repeatCount="indefinite"/>
+        <g transform="translate(135 0)"><a href="#features" aria-label="Features"><g><animateTransform attributeName="transform" type="rotate" from="-200" to="-560" dur="42s" repeatCount="indefinite"/>
+          <circle r="17" fill="#c96a3b"/><path d="M-14 -4 Q0 -10 14 -4" stroke="#8a3f1f" stroke-width="3" fill="none"/><circle cx="26" cy="-10" r="4" fill="#d9d2c0"/><text class="planet-label" y="34">Features</text></g></a></g></g>
+
+      <g><animateTransform attributeName="transform" type="rotate" from="310" to="670" dur="62s" repeatCount="indefinite"/>
+        <g transform="translate(185 0)"><a href="#how-it-works" aria-label="How it works"><g><animateTransform attributeName="transform" type="rotate" from="-310" to="-670" dur="62s" repeatCount="indefinite"/>
+          <circle r="14" fill="#e9c98a"/><ellipse rx="26" ry="7" fill="none" stroke="#f6e3b4" stroke-width="2.5" transform="rotate(-22)"/><text class="planet-label" y="32">How it works</text></g></a></g></g>
+
+      <g><animateTransform attributeName="transform" type="rotate" from="120" to="480" dur="90s" repeatCount="indefinite"/>
+        <g transform="translate(232 0)"><a href="#limits" aria-label="Limits"><g><animateTransform attributeName="transform" type="rotate" from="-120" to="-480" dur="90s" repeatCount="indefinite"/>
+          <circle r="9" fill="#9fc2ff"/><text class="planet-label" y="24" x="-8">Limits</text></g></a></g></g>
+    <g id="sun"><circle r="72" fill="url(#sun-glow)"/><circle r="20" fill="#ffd27a"/></g>
+    </g>
+  </svg>
+</header>
+
+<main>
+<section id="demo">
+  <h2>Try it</h2>
+  <p class="section__intro">This is the bot’s trained model running in your browser, with no connection to Twitch. Type a message, or press Replay chat to watch it work through a sample conversation. Select any message to see why it was allowed or removed.</p>
+  <p class="demo__note"><strong>Content warning:</strong> the replay includes sexist, sexual and abusive messages, because those are what the bot is built to catch. Nothing plays until you press the button.</p>
+  <iframe class="demo__frame" src="https://imbreadd.github.io/Twitch-Moderation-AI/" title="Twitch moderation bot demo" loading="lazy"></iframe>
+  <a class="card__link" href="https://imbreadd.github.io/Twitch-Moderation-AI/" target="_blank" rel="noopener">Open the demo in a new tab <span aria-hidden="true">↗</span></a>
+</section>
+
+<section id="features">
+  <h2>Features</h2>
+  <div class="card-grid">
+    <article class="card accent-ember">
+      <h3>Moderates as people type</h3>
+      <p>The bot joins a channel’s chat and checks each message as it arrives. Messages it judges bannable are deleted, and the rest are left alone.</p>
+    </article>
+    <article class="card accent-teal">
+      <h3>Learns from real chat</h3>
+      <p>There is no hand-written list of rules. The model learns from Twitch messages I labelled as allowed or bannable, most of them from the channels of women who stream.</p>
+    </article>
+    <article class="card accent-sand">
+      <h3>Keeps growing its dataset</h3>
+      <p>Each decision is saved with the message. The bot trains again whenever it starts, so what it saw in the last stream feeds into the next one.</p>
+    </article>
+    <article class="card accent-ice">
+      <h3>Shows its reasoning</h3>
+      <p>The web interface breaks a decision down word by word, showing which words pushed towards removal, which pushed against it, and which the model didn’t know.</p>
+    </article>
+  </div>
+</section>
+
+<section id="how-it-works">
+  <h2>How it works</h2>
+  <ol class="timeline">
+    <li>
+      <h3>Clean the message</h3>
+      <p>Punctuation, emoji and other symbols are stripped out and the text is made lowercase, so “I’m” and “im” count as the same word.</p>
+    </li>
+    <li>
+      <h3>Turn words into numbers</h3>
+      <p>TF-IDF gives each word a value. Words that turn up in almost every message count for little, and rarer, more telling words count for more.</p>
+    </li>
+    <li>
+      <h3>Score it</h3>
+      <p>A Naive Bayes model compares how strongly each word is linked to bannable and allowed messages, then adds the results together. If bannable comes out more likely, the message goes. I chose this model because it is fast enough to keep up with a busy chat.</p>
+    </li>
+    <li>
+      <h3>Act and record</h3>
+      <p>The bot removes the message or leaves it, then adds it to the dataset with its label.</p>
+    </li>
+  </ol>
+  <div class="card-grid">
+    <article class="card accent-violet">
+      <h3>Training on uneven data</h3>
+      <p>Most chat is friendly. I had over 20,000 allowed messages but only around 400 bannable ones. Left like that, a model can score well by allowing everything, so I repeat the bannable examples until both sides are the same size.</p>
+    </article>
+    <article class="card accent-rust">
+      <h3>Running without a server</h3>
+      <p>The bot is written in Python, but the demo is a static page. A script exports the trained word weights to a file, and a short piece of JavaScript repeats the same calculation in the browser.</p>
+    </article>
+  </div>
+</section>
+
+<section id="limits">
+  <h2>Where it falls short</h2>
+  <ul>
+    <li>It scores words one at a time and ignores their order, so it can miss sarcasm or misread a harmless sentence. The replay marks its mistakes as “wrong”.</li>
+    <li>It ignores words that weren’t in its training data. If it knows none of the words, it allows the message.</li>
+    <li>With so few bannable examples, there is plenty of abuse it has never seen. More of that data would help most.</li>
+    <li>It learns from its own decisions, so a mistake can be reinforced unless someone corrects the label.</li>
+  </ul>
+  <a class="card__link" href="https://github.com/ImBreadd/Twitch-Moderation-AI/blob/HEAD/dissertation/Twitch%20Moderation%20Bot%20Dissertation.pdf" target="_blank" rel="noopener">Read the dissertation <span aria-hidden="true">↗</span></a>
+</section>
+</main>
+
+</div>
+
+<footer id="contact">
+  <div class="wrap footer__text">
+    <h2>Contact</h2>
+    <p>I’m based in England and open to software engineering roles. Get in touch to talk.</p>
+    <div class="contact-links">
+      <a href="mailto:andelakeres@gmail.com">andelakeres@gmail.com</a>
+      <a href="https://www.linkedin.com/in/andela-keres-aa756229b" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/ImBreadd" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="contact-cv">
+      <a class="btn" href="assets/Andela-Keres-CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
