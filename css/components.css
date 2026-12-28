@@ -88,6 +88,11 @@
   font-size: 0.95rem;
 }
 
+.card h3 + p:not(.card__stack),
+.timeline h3 + p {
+  margin-top: 0.5rem;
+}
+
 .card ul + p {
   margin-top: 1rem;
 }
@@ -128,6 +133,10 @@
   margin: 0.2rem 0 0.6rem;
   color: var(--muted);
   font: 400 0.85rem var(--font-mono);
+}
+
+.timeline + .card-grid {
+  margin-top: 1.5rem;
 }
 
 .timeline a {
@@ -252,4 +261,20 @@
 
 .card__more p {
   margin-bottom: 0;
+}
+
+/* Embedded demo --------------------------------------------------------- */
+
+.demo__note {
+  padding-left: 1rem;
+  border-left: 3px solid var(--ember);
+}
+
+.demo__frame {
+  display: block;
+  width: 100%;
+  height: min(40rem, 85vh);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
 }
